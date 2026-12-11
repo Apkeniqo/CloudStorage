@@ -1021,3 +1021,93 @@ body.embed::after {
     background: #263c55;
     border-color: rgb(148 190 219 / 0.28);
 }
+
+/* ---------------------------------------------------------------- 斜切按钮 */
+/* BA 按钮的棱面在独立背景层：外层斜切、文字正立。组件库按钮的内层负责背景，
+   这里把内层背景清空，改用伪元素画斜切面，悬停/按下仍由组件库状态驱动。 */
+.winui-upload-btn,
+.win-btn.AccentButtonStyle,
+.modal-body .win-btn,
+.bg-actions .win-btn {
+    position: relative;
+    isolation: isolate;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--ba-navy) !important;
+}
+
+.winui-upload-btn > *,
+.win-btn.AccentButtonStyle > *,
+.modal-body .win-btn > *,
+.bg-actions .win-btn > * {
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+.winui-upload-btn::before,
+.win-btn.AccentButtonStyle::before,
+.modal-body .win-btn::before,
+.bg-actions .win-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    transform: skewX(-10deg);
+    border-radius: 4px;
+    background: var(--ba-btn-cyan);
+    box-shadow: 0 3px 5px rgb(45 76 114 / 0.18);
+    transition: background-color 120ms ease, transform var(--ba-press-duration) var(--ba-press-ease);
+}
+
+/* 斜面上的浅色高光切片（BA 的棱面渐变） */
+.winui-upload-btn::after,
+.win-btn.AccentButtonStyle::after,
+.modal-body .win-btn::after,
+.bg-actions .win-btn::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    z-index: -1;
+    pointer-events: none;
+    transform: skewX(-10deg);
+    border-radius: 3px;
+    background: linear-gradient(120deg, transparent 56%, #ffffff35 56%, #ffffff35 75%, transparent 75%);
+}
+
+.winui-upload-btn:hover::before,
+.win-btn.AccentButtonStyle:hover::before,
+.modal-body .win-btn:hover::before,
+.bg-actions .win-btn:hover::before {
+    background: #8ce2ff;
+}
+
+.winui-upload-btn:active::before,
+.win-btn.AccentButtonStyle:active::before,
+.modal-body .win-btn:active::before,
+.bg-actions .win-btn:active::before {
+    background: #5ccbf2;
+}
+
+/* 次要按钮：浅蓝斜面 */
+.modal-body .win-btn.DefaultButtonStyle::before,
+.bg-actions .win-btn.DefaultButtonStyle::before {
+    background: var(--ba-btn-pale);
+}
+
+.modal-body .win-btn.DefaultButtonStyle:hover::before,
+.bg-actions .win-btn.DefaultButtonStyle:hover::before {
+    background: #dcf0ff;
+}
+
+[data-theme="dark"] .winui-upload-btn,
+[data-theme="dark"] .win-btn.AccentButtonStyle {
+    color: #10243a !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .winui-upload-btn::before,
+    .win-btn.AccentButtonStyle::before {
+        transition: none;
+    }
+}
