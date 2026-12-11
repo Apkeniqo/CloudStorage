@@ -1,0 +1,1023 @@
+/* ============================================================================
+   BA（蔚蓝档案）风格覆盖层
+   ----------------------------------------------------------------------------
+   基于 https://github.com/Tommhy0/ba-frontend-style v3.3.2 的设计规则，
+   在 Style.css 之后加载，只覆盖视觉层（配色 / 背景 / 部件外观 / 动效），
+   不改动任何布局结构、类名与业务逻辑。
+
+   资源目录：static/ba/（background、sprites、fx、vendor）
+   ========================================================================= */
+
+.ba-theme,
+:root {
+    /* ---- BA 色板（取自 ba.css 的序列化 tint）---- */
+    --ba-navy: #2d4c72;
+    --ba-ink: #2d4664;
+    --ba-icon: #466397;
+    --ba-cyan: #72daff;
+    --ba-btn-cyan: #72daff;
+    --ba-btn-pale: #eaf4ff;
+    --ba-btn-white: #ffffff;
+    --ba-btn-yellow: #ffd340;
+    --ba-paper: #ffffff;
+    --ba-popup: #f0f0f0;
+    --ba-muted: #4c5866;
+    --ba-line: #d4e2eb;
+    --ba-scrim: rgb(0 0 0 / 0.498);
+    --ba-press-duration: 167ms;
+    --ba-press-ease: cubic-bezier(0.42, 0.34, 0.12, 1);
+
+    /* ---- 把 WinUI token 映射到 BA 色板 ---- */
+    --app-bg: #eaf4fb;
+    --layer-default: #ffffff;
+    --mica-fallback: #eaf4fb;
+
+    --text-primary: var(--ba-ink);
+    --text-secondary: var(--ba-muted);
+    --text-tertiary: #6b7d8c;
+    --text-disabled: #9fb0bd;
+
+    --subtle-secondary: #eaf4ff;
+    --subtle-tertiary: #f3f8fc;
+    --subtle-pressed: #d8ecfa;
+    --ctrl-fill-default: #f3f8fc;
+    --ctrl-fill-secondary: #eaf4ff;
+    --ctrl-fill-tertiary: #f3f8fc;
+    --ctrl-fill-disabled: #eef2f5;
+    --ctrl-fill-input-active: #ffffff;
+    --ctrl-strong-fill: #a6bfd1;
+
+    --ctrl-border: #a6bfd1;
+    --ctrl-border-accent: #72daff;
+    --card-bg: #ffffff;
+    --card-stroke: var(--ba-line);
+    --divider-stroke: #e2ebf2;
+    --flyout-bg: #f3f8fc;
+    --flyout-border: #bdd4e1;
+
+    --accent-base: var(--ba-cyan);
+    --accent-hover: #8ce2ff;
+    --accent-pressed: #5ccbf2;
+    --accent-disabled: #cfe3ee;
+    --accent-text: var(--ba-navy);
+    --accent-text-secondary: rgb(45 76 114 / 0.7);
+
+    /* BA 不用红色按钮，错误只走文字/描边 */
+    --critical-bg: #a33b3b;
+    --critical-hover: #b84949;
+    --critical-text: #ffffff;
+
+    --ControlCornerRadius: 4px;
+    --OverlayCornerRadius: 6px;
+    --font-ba: 'BA Rounded', 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC',
+        system-ui, sans-serif;
+}
+
+/* 深色：BA 无原生深色，这里取藏青底 + 同色系描边，保持语义色不变 */
+[data-theme="dark"] {
+    --app-bg: #16283c;
+    --layer-default: rgb(45 76 114 / 0.35);
+    --mica-fallback: #16283c;
+
+    --text-primary: #eaf4ff;
+    --text-secondary: #b7cde0;
+    --text-tertiary: #8fa8bd;
+    --text-disabled: #6d8298;
+
+    --subtle-secondary: rgb(114 218 255 / 0.10);
+    --subtle-tertiary: rgb(114 218 255 / 0.06);
+    --subtle-pressed: rgb(114 218 255 / 0.16);
+    --ctrl-fill-default: rgb(45 76 114 / 0.55);
+    --ctrl-fill-secondary: rgb(45 76 114 / 0.42);
+    --ctrl-fill-tertiary: rgb(45 76 114 / 0.28);
+    --ctrl-fill-disabled: rgb(45 76 114 / 0.20);
+    --ctrl-fill-input-active: #1d3450;
+    --ctrl-strong-fill: rgb(234 244 255 / 0.54);
+
+    --ctrl-border: rgb(148 190 219 / 0.35);
+    --ctrl-border-accent: var(--ba-cyan);
+    --card-bg: rgb(38 64 96 / 0.94);
+    --card-stroke: rgb(148 190 219 / 0.22);
+    --divider-stroke: rgb(148 190 219 / 0.16);
+    --flyout-bg: rgb(29 52 80 / 0.94);
+    --flyout-border: rgb(148 190 219 / 0.28);
+
+    --accent-base: var(--ba-cyan);
+    --accent-hover: #8ce2ff;
+    --accent-pressed: #5ccbf2;
+    --accent-disabled: rgb(114 218 255 / 0.24);
+    --accent-text: #10243a;
+    --accent-text-secondary: rgb(16 36 58 / 0.7);
+
+    --critical-bg: #e78f8f;
+    --critical-hover: #f0a5a5;
+    --critical-text: #1b1b1b;
+}
+
+/* ---------------------------------------------------------------- 字体 */
+* {
+    font-family: var(--font-ba);
+}
+
+/* ---------------------------------------------------------------- 背景 */
+/* 网格、十字与细点本身在 Scenario_Bg 里；两层多边形纹理反相呼吸（.2↔.5 / 1.25s） */
+body {
+    background-color: #b7e0f6;
+    background-image: url('/static/ba/background/Scenario_Bg.png');
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    isolation: isolate;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-position: center top;
+    background-size: 1080px 1080px;
+    mix-blend-mode: screen;
+    opacity: 0.2;
+    animation: ba-background-breathe 1.25s linear infinite alternate;
+}
+
+body::before {
+    background-image:
+        linear-gradient(120deg, transparent 20%, #fff8 20% 38%, transparent 38% 72%, #ffffff45 72% 83%, transparent 83%),
+        url('/static/ba/background/UITex_BGPoliLight_1.png');
+}
+
+body::after {
+    background-image: url('/static/ba/background/UITex_BGPoliLight_4.png');
+    animation-direction: alternate-reverse;
+    opacity: 0.5;
+}
+
+@keyframes ba-background-breathe {
+    from { opacity: 0.2; }
+    to { opacity: 0.5; }
+}
+
+/* 用户已有的自定义背景图优先，不再叠加 BA 纹理 */
+body.has-bg::before,
+body.has-bg::after {
+    animation: none;
+    opacity: 0;
+}
+
+[data-theme="dark"] body {
+    background-color: #0e1e30;
+}
+
+/* ---------------------------------------------------------------- 顶栏 */
+/* #winui-toolbar 是 display:contents 的挂载点，实际可见的顶栏条是 .title-row */
+.title-row {
+    background: var(--ba-paper);
+    border-radius: 6px;
+    padding: 8px 16px;
+    box-shadow: 0 3px 8px rgb(45 76 114 / 0.08);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* 左侧渐淡的半透明三角拼片（Common_Top_Menu_Bg 自带三角像素） */
+.title-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: min(260px, 45%);
+    z-index: -1;
+    pointer-events: none;
+    background: url('/static/ba/sprites/Common_Top_Menu_Bg.png') left center / auto 200% no-repeat;
+    mask-image: linear-gradient(90deg, #000 30%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, #000 30%, transparent);
+    opacity: 0.55;
+}
+
+[data-theme="dark"] .title-row {
+    background: rgb(29 52 80 / 0.92);
+}
+
+/* ---------------------------------------------------------------- 侧栏 */
+.sidebar {
+    background: var(--ba-btn-pale);
+    border-radius: 8px;
+    padding: 14px 10px;
+}
+
+[data-theme="dark"] .sidebar {
+    background: rgb(45 76 114 / 0.55);
+}
+
+/* 选中项：白底 + 左侧青色指示条（BA 设置侧栏的做法） */
+.side-item.active,
+.side-item.open {
+    background: var(--ba-paper);
+    box-shadow: inset 3px 0 0 var(--ba-cyan);
+}
+
+[data-theme="dark"] .side-item.active,
+[data-theme="dark"] .side-item.open {
+    background: rgb(114 218 255 / 0.16);
+}
+
+.side-indicator {
+    background: var(--ba-cyan);
+}
+
+/* ---------------------------------------------------------------- 内容卡 */
+/* 密集内容列表优先平直底板：白底 + 左侧连续青色边（不是斜卡） */
+.vue-main .file-list-container,
+.vue-main .file-header,
+.admin-view {
+    background: var(--ba-paper);
+    border: 1px solid var(--ba-line);
+    border-left: 6px solid var(--ba-cyan);
+    border-radius: 6px;
+    box-shadow: 0 3px 3px rgb(45 76 114 / 0.10);
+    backdrop-filter: none;
+}
+
+[data-theme="dark"] .vue-main .file-list-container,
+[data-theme="dark"] .vue-main .file-header,
+[data-theme="dark"] .admin-view {
+    background: var(--card-bg);
+    border-color: rgb(148 190 219 / 0.22);
+}
+
+/* 列表行：浅蓝 hover，选中加青色竖边 */
+.file-item:hover {
+    background: var(--ba-btn-pale);
+}
+
+.file-item.selected {
+    background: var(--ba-btn-pale);
+    box-shadow: inset 3px 0 0 var(--ba-cyan);
+}
+
+.file-header {
+    color: var(--ba-navy);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* 网格视图卡片 */
+.view-grid .file-item {
+    background: var(--ba-btn-pale);
+    border: 1px solid var(--ba-line);
+    border-radius: 6px;
+}
+
+.view-grid .file-item:hover {
+    background: var(--ba-paper);
+    box-shadow: 0 3px 8px rgb(45 76 114 / 0.12);
+}
+
+/* ---------------------------------------------------------------- 按钮 */
+/* BA 按钮：斜切背景层 + 正立文字 + 按下缩到 0.95（167ms） */
+.win-btn {
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    transition: transform var(--ba-press-duration) var(--ba-press-ease),
+                filter 120ms ease;
+}
+
+.win-btn:active:not([disabled]) {
+    transform: scale(0.95);
+}
+
+/* 强调按钮：青蓝底 + 藏青字 */
+.win-btn.AccentButtonStyle {
+    --AccentButtonBackground: var(--ba-btn-cyan);
+    --AccentButtonBackgroundPointerOver: #8ce2ff;
+    --AccentButtonBackgroundPressed: #5ccbf2;
+    --AccentButtonForeground: var(--ba-navy);
+}
+
+/* 默认按钮：浅蓝底（BA 的 secondary 填充） */
+.win-btn.DefaultButtonStyle {
+    --ButtonBackground: var(--ba-btn-pale);
+    --ButtonBackgroundPointerOver: #dcf0ff;
+    --ButtonBackgroundPressed: #cbe8fb;
+    --ButtonForeground: var(--ba-ink);
+    --ButtonBorderBrush: transparent;
+}
+
+/* 上传按钮：BA 主操作黄底？——云盘主操作保持青蓝，避免页面出现过多黄块 */
+.winui-upload-btn {
+    --AccentButtonBackground: var(--ba-btn-cyan);
+    --AccentButtonForeground: var(--ba-navy);
+}
+
+[data-theme="dark"] .winui-upload-btn {
+    --AccentButtonBackground: var(--ba-btn-cyan);
+    --AccentButtonForeground: #10243a;
+}
+
+/* 危险操作：BA 不用红按钮，改为藏青字 + 悬停浅红描边 */
+.action-btn.danger {
+    color: var(--critical-bg);
+    border-color: transparent;
+}
+
+.action-btn.danger:hover {
+    background: rgb(163 59 59 / 0.10);
+    border-color: rgb(163 59 59 / 0.35);
+}
+
+/* ---------------------------------------------------------------- 输入框 */
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="search"],
+textarea,
+select,
+.win-text-box {
+    background: #f3f8fc;
+    border: 1px solid #a6bfd1;
+    border-radius: 4px;
+    color: var(--ba-ink);
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.win-text-box:focus-within {
+    border-color: var(--ba-icon);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(114 218 255 / 0.35);
+}
+
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] input[type="number"],
+[data-theme="dark"] input[type="password"],
+[data-theme="dark"] input[type="search"],
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+    background: #1d3450;
+    border-color: rgb(148 190 219 / 0.35);
+    color: var(--text-primary);
+}
+
+/* ---------------------------------------------------------------- 弹窗 */
+.modal-card,
+.upload-toast {
+    background: var(--ba-popup);
+    border: 1px solid #ffffffad;
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgb(23 43 64 / 0.35);
+    overflow: hidden;
+    position: relative;
+}
+
+/* 标题居中 + 底部短黄线 */
+.modal-head,
+.upload-head {
+    display: grid;
+    place-items: center;
+    position: relative;
+    min-height: 68px;
+    padding: 14px 56px;
+    background: #eef3f4;
+    border-bottom: 2px solid #d7dfe2;
+    font-weight: 800;
+    color: var(--ba-navy);
+    letter-spacing: -0.025em;
+}
+
+.modal-head::after,
+.upload-head::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 4px;
+    background: var(--ba-btn-yellow);
+}
+
+/* 关闭按钮：无外框的藏青叉 */
+.modal-close,
+.upload-close {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: transparent !important;
+    border: 0 !important;
+    color: var(--ba-ink) !important;
+    font-size: 0;
+}
+
+.modal-close::before,
+.upload-close::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    background: currentColor;
+    mask: url('/static/ba/sprites/Common_Icon_Close.png') center / contain no-repeat;
+    -webkit-mask: url('/static/ba/sprites/Common_Icon_Close.png') center / contain no-repeat;
+    transition: transform 167ms var(--ba-press-ease);
+}
+
+.modal-close:hover,
+.upload-close:hover {
+    color: #168dc3 !important;
+}
+
+.modal-close:hover::before,
+.upload-close:hover::before {
+    transform: scale(1.12);
+}
+
+/* 弹窗内容区：浅灰 */
+.modal-body {
+    background: var(--ba-popup);
+    padding: 18px 22px;
+}
+
+/* 弹窗右下装饰拼片 */
+.modal-card::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 70%;
+    height: 65%;
+    z-index: 0;
+    pointer-events: none;
+    background: url('/static/ba/fx/Popup_Img_Deco_1.png') right bottom / contain no-repeat;
+    opacity: 0.65;
+}
+
+.modal-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* 空状态文案：BA 的浅蓝提示 */
+.empty-state {
+    color: var(--ba-icon);
+}
+
+/* ---------------------------------------------------------------- 进度/状态条 */
+.upload-bar,
+.side-storage-bar {
+    background: #e2eaf0;
+    border-radius: 0;
+}
+
+.upload-bar > i,
+.side-storage-bar > i {
+    background: var(--ba-cyan);
+}
+
+/* ---------------------------------------------------------------- 滚动条 */
+::-webkit-scrollbar-thumb {
+    background: #80cbe8;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5ccbf2;
+}
+
+::-webkit-scrollbar-track {
+    background: #e2eaee;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: #12222f;
+}
+
+/* ---------------------------------------------------------------- 焦点 */
+:focus-visible {
+    outline: 3px solid var(--ba-navy);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+/* ---------------------------------------------------------------- 减少动态效果 */
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+        opacity: 0.2;
+    }
+
+    .win-btn:active {
+        transform: none;
+    }
+}
+
+/* ---------------------------------------------------------------- 图标配色 */
+/* 文件/文件夹图标：BA 蓝白配色（列表图标不在 .file-name 内，需单独着色） */
+.file-icon {
+    color: var(--ba-icon);
+    flex-shrink: 0;
+}
+
+.file-icon svg,
+.grid-icon svg,
+.action-btn svg,
+.winui-icon-btn svg,
+.side-item-icon svg {
+    fill: currentColor;
+}
+
+/* 文件夹用青色强调，与文件区分 */
+.file-item.is-dir .file-icon,
+.view-grid .file-item.is-dir .grid-icon {
+    color: var(--ba-cyan);
+}
+
+.view-grid .file-item.is-dir .grid-icon {
+    filter: drop-shadow(0 1px 0 rgb(45 76 114 / 0.18));
+}
+
+.action-btn,
+.winui-icon-btn {
+    color: var(--ba-icon);
+}
+
+.action-btn:hover,
+.winui-icon-btn:hover {
+    color: var(--ba-navy);
+}
+
+/* ---------------------------------------------------------------- 复选框 */
+/* BA 方框：白底蓝边，选中后青底白勾（配 checkbox-check.svg） */
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 2px solid #a6bfd1;
+    border-radius: 3px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+    flex-shrink: 0;
+}
+
+input[type="checkbox"]:hover {
+    border-color: var(--ba-icon);
+}
+
+input[type="checkbox"]:checked {
+    background: var(--ba-cyan) url('/static/ba/checkbox-check.svg') center / 76% no-repeat;
+    border-color: var(--ba-cyan);
+}
+
+input[type="checkbox"]:focus-visible {
+    outline: 3px solid var(--ba-navy);
+    outline-offset: 2px;
+}
+
+[data-theme="dark"] input[type="checkbox"] {
+    border-color: rgb(148 190 219 / 0.55);
+    background: #1d3450;
+}
+
+[data-theme="dark"] input[type="checkbox"]:checked {
+    background-color: var(--ba-cyan);
+}
+
+/* ---------------------------------------------------------------- 文字 */
+/* 标题与文件名略加粗，正文保持可读 */
+.file-header {
+    font-weight: 800;
+}
+
+.view-list .file-name {
+    font-weight: 600;
+}
+
+.breadcrumb,
+.crumb {
+    font-weight: 700;
+    color: var(--ba-navy);
+}
+
+[data-theme="dark"] .breadcrumb,
+[data-theme="dark"] .crumb {
+    color: #cfe6f6;
+}
+
+.side-item-label {
+    font-weight: 600;
+}
+
+.status-bar {
+    color: var(--ba-muted);
+    font-size: 12px;
+}
+
+[data-theme="dark"] .status-bar {
+    color: #9db6ca;
+}
+
+/* ---------------------------------------------------------------- 搜索框 */
+.side-search input,
+.side-search .search-box {
+    background: #ffffff;
+    border: 1px solid #a6bfd1;
+    border-radius: 4px;
+    color: var(--ba-ink);
+}
+
+.side-search input::placeholder {
+    color: #8ba3b5;
+}
+
+[data-theme="dark"] .side-search input,
+[data-theme="dark"] .side-search .search-box {
+    background: #1d3450;
+    border-color: rgb(148 190 219 / 0.4);
+    color: var(--text-primary);
+}
+
+/* ---------------------------------------------------------------- 存储条 */
+.side-storage-bar {
+    height: 4px;
+    background: #d9e8f2;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.side-storage-bar > i {
+    display: block;
+    height: 100%;
+    background: var(--ba-cyan);
+    border-radius: 2px;
+    transition: width 250ms ease;
+}
+
+.side-storage-title {
+    font-weight: 800;
+    color: var(--ba-navy);
+}
+
+.side-storage-text {
+    color: var(--ba-muted);
+    font-size: 11px;
+}
+
+[data-theme="dark"] .side-storage-bar {
+    background: rgb(148 190 219 / 0.22);
+}
+
+[data-theme="dark"] .side-storage-title {
+    color: #cfe6f6;
+}
+
+/* ---------------------------------------------------------------- 列表图标（真实结构：svg 直接在 .file-name 内） */
+.vue-main .file-name > svg {
+    color: var(--ba-icon);
+    flex-shrink: 0;
+    margin-right: 8px;
+}
+
+.vue-main .file-item.is-dir .file-name > svg {
+    color: var(--ba-cyan);
+    filter: drop-shadow(0 1px 0 rgb(45 76 114 / 0.20));
+}
+
+.vue-main .file-name-link {
+    color: var(--ba-ink);
+    font-weight: 600;
+}
+
+.vue-main .file-name-link:hover {
+    color: #168dc3;
+}
+
+[data-theme="dark"] .vue-main .file-name > svg {
+    color: #9dc8ee;
+}
+
+[data-theme="dark"] .vue-main .file-item.is-dir .file-name > svg {
+    color: var(--ba-cyan);
+}
+
+[data-theme="dark"] .vue-main .file-name-link {
+    color: var(--text-primary);
+}
+
+/* ---------------------------------------------------------------- 弹窗底色（需压过 .modal-mask .modal-card 的 color-mix） */
+.modal-mask .modal-card,
+.modal-card {
+    background-color: var(--ba-popup);
+    background-image: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1px solid #ffffffad;
+    box-shadow: 0 18px 50px rgb(23 43 64 / 0.35);
+}
+
+[data-theme="dark"] .modal-mask .modal-card,
+[data-theme="dark"] .modal-card {
+    background-color: #263c55;
+    border-color: rgb(148 190 219 / 0.28);
+}
+
+[data-theme="dark"] .modal-head {
+    background: #1f3348;
+    border-bottom-color: rgb(148 190 219 / 0.22);
+    color: #d7ecf9;
+}
+
+/* ---------------------------------------------------------------- 弹窗深色与标题尺寸 */
+[data-theme="dark"] .modal-body {
+    background: #263c55;
+    color: #dbeaf6;
+}
+
+.modal-head {
+    font-size: 20px;
+    min-height: 72px;
+}
+
+.modal-head .modal-close {
+    font-size: 0;
+}
+
+/* 弹窗内的说明文字与标签 */
+.modal-body .bg-tip,
+.modal-body p,
+.modal-body .share-meta {
+    color: var(--ba-muted);
+}
+
+[data-theme="dark"] .modal-body .bg-tip,
+[data-theme="dark"] .modal-body p,
+[data-theme="dark"] .modal-body .share-meta {
+    color: #a9c4d8;
+}
+
+.bg-slider-row,
+.bg-slider-row label,
+.bg-slider-row .bg-val {
+    color: var(--ba-ink);
+}
+
+[data-theme="dark"] .bg-slider-row,
+[data-theme="dark"] .bg-slider-row label,
+[data-theme="dark"] .bg-slider-row .bg-val {
+    color: #dbeaf6;
+}
+
+/* 滑杆：BA 的 4px 青轨 + 白圆钮 */
+input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 20px;
+    background: transparent;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    background: #687078;
+    border-radius: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: #ffffffc7;
+    border: 1px solid #a9bbc8;
+    border-bottom-color: var(--ba-ink);
+}
+
+input[type="range"]::-moz-range-track {
+    height: 4px;
+    background: #687078;
+    border-radius: 2px;
+}
+
+input[type="range"]::-moz-range-progress {
+    height: 4px;
+    background: var(--ba-cyan);
+    border-radius: 2px;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffffc7;
+    border: 1px solid #a9bbc8;
+}
+
+/* ================================================================
+   登录页
+   ================================================================ */
+body.login-page,
+body:has(#app .login-card) {
+    background-color: #b7e0f6;
+    background-image: url('/static/ba/background/Scenario_Bg.png');
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.login-card {
+    background: var(--ba-paper);
+    border: 1px solid var(--ba-line);
+    border-left: 6px solid var(--ba-cyan);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgb(45 76 114 / 0.16);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.theme-dark .login-card,
+[data-theme="dark"] .login-card {
+    background: rgb(38 64 96 / 0.96);
+    border-color: rgb(148 190 219 / 0.24);
+    border-left-color: var(--ba-cyan);
+}
+
+.login-card .head {
+    color: var(--ba-navy);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.theme-dark .login-card .head {
+    color: #d7ecf9;
+}
+
+.login-card .hint {
+    color: var(--ba-muted);
+}
+
+.theme-dark .login-card .hint {
+    color: #a9c4d8;
+}
+
+.login-card input[type="text"],
+.login-card input[type="password"] {
+    background: #f3f8fc;
+    border: 1px solid #a6bfd1;
+    border-radius: 4px;
+    color: var(--ba-ink);
+}
+
+.login-card input[type="text"]:focus,
+.login-card input[type="password"]:focus {
+    border-color: var(--ba-icon);
+    box-shadow: 0 0 0 3px rgb(114 218 255 / 0.35);
+}
+
+.theme-dark .login-card input[type="text"],
+.theme-dark .login-card input[type="password"] {
+    background: #1d3450;
+    border-color: rgb(148 190 219 / 0.35);
+    color: #eaf4ff;
+}
+
+.login-card .guest a {
+    color: var(--ba-icon);
+}
+
+.login-card .guest a:hover {
+    color: #168dc3;
+}
+
+/* ================================================================
+   管理后台（iframe 内文档）
+   ================================================================ */
+body.embed {
+    background-color: transparent;
+    background-image: none;
+}
+
+body.embed::before,
+body.embed::after {
+    display: none;
+}
+
+.card {
+    background: var(--ba-paper);
+    border: 1px solid var(--ba-line);
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgb(45 76 114 / 0.06);
+}
+
+.card h2,
+.card h3 {
+    color: var(--ba-navy);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.card h2::after,
+.card h3::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: 6px;
+    background: var(--ba-btn-yellow);
+    border-radius: 2px;
+}
+
+.field label,
+.cfg-group-title {
+    color: var(--ba-icon);
+    font-weight: 700;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="password"] {
+    background: #f3f8fc;
+    border: 1px solid #a6bfd1;
+    border-radius: 4px;
+    color: var(--ba-ink);
+}
+
+.field input:focus {
+    border-color: var(--ba-icon);
+    box-shadow: 0 0 0 3px rgb(114 218 255 / 0.35);
+}
+
+.win-combo .combo-btn {
+    background: #f3f8fc;
+    border: 1px solid #a6bfd1;
+    border-radius: 4px;
+    color: var(--ba-ink);
+}
+
+.win-combo .combo-list {
+    background: var(--ba-paper);
+    border: 1px solid var(--ba-line);
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgb(23 43 64 / 0.18);
+}
+
+.combo-item:hover {
+    background: var(--ba-btn-pale);
+}
+
+.win-switch .switch-track {
+    background: #c7d8e4;
+}
+
+.win-switch input:checked + .switch-track {
+    background: var(--ba-cyan);
+}
+
+.event-row,
+.user-row {
+    border-bottom-color: var(--ba-line);
+}
+
+.pager button {
+    background: var(--ba-btn-pale);
+    border: 1px solid var(--ba-line);
+    border-radius: 4px;
+    color: var(--ba-ink);
+}
+
+[data-theme="dark"] .card {
+    background: rgb(38 64 96 / 0.96);
+    border-color: rgb(148 190 219 / 0.22);
+}
+
+[data-theme="dark"] .card h2,
+[data-theme="dark"] .card h3 {
+    color: #d7ecf9;
+}
+
+[data-theme="dark"] .field input[type="text"],
+[data-theme="dark"] .field input[type="number"],
+[data-theme="dark"] .field input[type="password"],
+[data-theme="dark"] .win-combo .combo-btn {
+    background: #1d3450;
+    border-color: rgb(148 190 219 / 0.35);
+    color: #eaf4ff;
+}
+
+[data-theme="dark"] .win-combo .combo-list {
+    background: #263c55;
+    border-color: rgb(148 190 219 / 0.28);
+}

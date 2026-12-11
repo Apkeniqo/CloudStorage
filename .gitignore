@@ -22,3 +22,7 @@ static/App2.js
 .idea/
 Thumbs.db
 .DS_Store
+# BA 改造：本地产物
+Store/
+shots/
+Tmp/

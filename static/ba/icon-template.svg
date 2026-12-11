@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="baIconTemplate_title">
+  <title id="baIconTemplate_title">原创蓝白图标模板</title>
+  <defs>
+    <linearGradient id="baIconTemplate_blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a2efff"/>
+      <stop offset="1" stop-color="#36b7ed"/>
+    </linearGradient>
+  </defs>
+  <!-- Adapt the silhouette to the target function; this is not a copied game icon. -->
+  <path d="M15 11h27l9 9v36H15z" fill="#647a8f" opacity=".2" transform="translate(0 2)"/>
+  <path d="M13 9h27l9 9v36H13z" fill="#fff" stroke="#467a99" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M40 9v9h9" fill="#e5f7ff" stroke="#467a99" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M19 22h23v18H19z" fill="url(#baIconTemplate_blue)"/>
+  <path d="M22 25h16" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+  <path d="M19 46h12m5 0h6" stroke="#a5bfcc" stroke-width="2" stroke-linecap="round"/>
+</svg>

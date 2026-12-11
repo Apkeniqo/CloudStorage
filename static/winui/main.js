@@ -193,6 +193,12 @@ function mount() {
     bindDragDrop();
     bindSocket();
 
+    // BA 风格：鼠标点击光效（上游 ba-click-fx 引擎，默认参数不修改）
+    document.body.classList.add('ba-theme');
+    import('/static/ba/ba-effects-upstream.js')
+        .then(m => m.install({ root: document }))
+        .catch(() => { /* 引擎不可用时静默跳过 */ });
+
     // 后台 iframe 每次加载完成后，把当前外观变量灌进去
     const adminFrame = document.getElementById('admin-frame');
     if (adminFrame) {
