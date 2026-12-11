@@ -1255,3 +1255,10 @@ update.py --check   正常：版本读取 + 4 个节点测速 1.10s / 1.40s / 2.
 **验证**
 
 主界面浅色/深色、弹窗、登录页、管理后台均已截图确认；`body.ba-theme` 与 `canvas.ba-fx-canvas` 存在，点击光效引擎初始化成功。
+
+## beta 2026.1212.2 — 登录页使用 CloudArchive 品牌标
+
+- `static/ba/brand-logo/cloudarchive.png`：用户提供的原图（900×250，RGBA 透明背景）
+- `static/ba/brand-logo/cloudarchive-trim.png`：按内容边界裁掉四周空白（682×195），避免小尺寸下 logo 显得偏小
+- `templates/login.html`：登录卡片顶部由「云图标 + 云端文件」文字改为 `<img>` 品牌标
+- `static/ba-theme.css`：logo 白底托板 + 圆角 + 阴影（原图是蓝黑配色，深色卡片上黑字看不见，需要白色底板）
