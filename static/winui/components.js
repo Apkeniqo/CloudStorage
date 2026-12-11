@@ -117,7 +117,11 @@ export const Sidebar = {
 
         return () => h('div', { class: 'win-theme-scope ' + (state.dark ? 'theme-dark' : 'theme-light'), style: 'display:contents' }, [
             h('div', { class: 'brand' }, [
-                h(WinIcon, { name: 'cloud', size: 22 }),
+                h('img', {
+                    src: '/static/ba/brand-logo/cloudarchive-trim.png',
+                    alt: 'CloudArchive',
+                    class: 'brand-logo-img brand-logo-sm'
+                }),
                 h('span', { class: 'brand-name' }, state.username || '我的云盘')
             ]),
             h('div', { class: 'side-search' }, [

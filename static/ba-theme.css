@@ -1129,16 +1129,49 @@ body.embed::after {
     padding: 8px 14px;
     border-radius: 6px;
     box-sizing: content-box;
-    box-shadow: 0 2px 6px rgb(23 43 64 / 0.18);
-}
-
-[data-theme="dark"] .brand-logo-img {
-    box-shadow: 0 2px 10px rgb(0 0 0 / 0.35);
 }
 
 @media (max-width: 480px) {
     .brand-logo-img {
         height: 42px;
         padding: 6px 10px;
+    }
+}
+
+/* ---------------------------------------------------------------- 侧栏品牌标 */
+.brand-logo-sm {
+    height: 24px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .brand-logo-sm {
+    background: #eaf4ff;
+}
+
+.brand {
+    align-items: center;
+    gap: 8px;
+}
+
+.brand-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ba-navy);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+[data-theme="dark"] .brand-name {
+    color: #d7ecf9;
+}
+
+@media (max-width: 900px) {
+    .brand-logo-sm {
+        height: 22px;
+        padding: 3px 6px;
     }
 }

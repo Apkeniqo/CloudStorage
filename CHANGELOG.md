@@ -1262,3 +1262,9 @@ update.py --check   正常：版本读取 + 4 个节点测速 1.10s / 1.40s / 2.
 - `static/ba/brand-logo/cloudarchive-trim.png`：按内容边界裁掉四周空白（682×195），避免小尺寸下 logo 显得偏小
 - `templates/login.html`：登录卡片顶部由「云图标 + 云端文件」文字改为 `<img>` 品牌标
 - `static/ba-theme.css`：logo 白底托板 + 圆角 + 阴影（原图是蓝黑配色，深色卡片上黑字看不见，需要白色底板）
+
+## beta 2026.1212.3 — 侧栏品牌标 + 去掉 logo 阴影
+
+- `static/winui/components.js`：侧栏顶部原本是「云图标 + 用户名」，改成本 logo（24px 高）+ 用户名
+- `static/ba-theme.css`：`.brand-logo-img` 去掉 `box-shadow` 与 `filter: drop-shadow`，只保留白色托板与圆角
+- 登录页与侧栏共用同一个 logo 文件（`static/ba/brand-logo/cloudarchive-trim.png`）
