@@ -1268,3 +1268,12 @@ update.py --check   正常：版本读取 + 4 个节点测速 1.10s / 1.40s / 2.
 - `static/winui/components.js`：侧栏顶部原本是「云图标 + 用户名」，改成本 logo（24px 高）+ 用户名
 - `static/ba-theme.css`：`.brand-logo-img` 去掉 `box-shadow` 与 `filter: drop-shadow`，只保留白色托板与圆角
 - 登录页与侧栏共用同一个 logo 文件（`static/ba/brand-logo/cloudarchive-trim.png`）
+
+## beta 2026.1212.4 — logo 真正透明，不遮背景
+
+按用户要求：给的是透明 PNG，就不该垫白色托板。
+
+- `static/ba-theme.css`：`.brand-logo-img` / `.brand-logo-sm` 去掉 `background`、`padding`、`border-radius`、`box-shadow`，logo 直接叠在背景上
+- 深色主题下只做 `filter: brightness(1.85)` 提亮深色笔画，不加任何底板或阴影
+- 登录卡片改为**始终浅色**（BA 的卡片本来就白/浅灰），这样透明 logo 在任何主题下都清晰
+- 顺带修正登录卡片输入框：深色主题下占位符原本是白色（组件库按 .theme-dark 给的），现在压回深灰

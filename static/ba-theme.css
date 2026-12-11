@@ -848,10 +848,12 @@ body:has(#app .login-card) {
     -webkit-backdrop-filter: none;
 }
 
+/* BA 的卡片本来就是浅色：深色主题只换页面背景，卡片保持白/浅灰，
+   这样透明的品牌标不需要任何底板也清晰 */
 .theme-dark .login-card,
 [data-theme="dark"] .login-card {
-    background: rgb(38 64 96 / 0.96);
-    border-color: rgb(148 190 219 / 0.24);
+    background: var(--ba-paper);
+    border-color: var(--ba-line);
     border-left-color: var(--ba-cyan);
 }
 
@@ -862,7 +864,7 @@ body:has(#app .login-card) {
 }
 
 .theme-dark .login-card .head {
-    color: #d7ecf9;
+    color: var(--ba-navy);
 }
 
 .login-card .hint {
@@ -870,7 +872,7 @@ body:has(#app .login-card) {
 }
 
 .theme-dark .login-card .hint {
-    color: #a9c4d8;
+    color: var(--ba-muted);
 }
 
 .login-card input[type="text"],
@@ -889,9 +891,9 @@ body:has(#app .login-card) {
 
 .theme-dark .login-card input[type="text"],
 .theme-dark .login-card input[type="password"] {
-    background: #1d3450;
-    border-color: rgb(148 190 219 / 0.35);
-    color: #eaf4ff;
+    background: #f3f8fc;
+    border-color: #a6bfd1;
+    color: var(--ba-ink);
 }
 
 .login-card .guest a {
@@ -1124,31 +1126,24 @@ body.embed::after {
     width: auto;
     max-width: 100%;
     object-fit: contain;
-    /* logo 是蓝黑配色：深色卡片上需要白色底板才看得清 */
-    background: #ffffff;
-    padding: 8px 14px;
-    border-radius: 6px;
-    box-sizing: content-box;
 }
 
 @media (max-width: 480px) {
     .brand-logo-img {
         height: 42px;
-        padding: 6px 10px;
     }
 }
 
 /* ---------------------------------------------------------------- 侧栏品牌标 */
 .brand-logo-sm {
-    height: 24px;
-    padding: 4px 8px;
-    border-radius: 4px;
-    background: #ffffff;
+    height: 26px;
     flex-shrink: 0;
 }
 
-[data-theme="dark"] .brand-logo-sm {
-    background: #eaf4ff;
+/* 深色侧栏上 logo 的深色笔画会糊掉，做轻度提亮（不加任何底板/阴影） */
+[data-theme="dark"] .brand-logo-sm,
+[data-theme="dark"] .brand-logo-img {
+    filter: brightness(1.85) contrast(1.05);
 }
 
 .brand {
@@ -1174,4 +1169,48 @@ body.embed::after {
         height: 22px;
         padding: 3px 6px;
     }
+}
+
+/* 登录卡片保持浅色，输入框文字与占位符也要跟着用深色 */
+.login-card input[type="text"],
+.login-card input[type="password"],
+.theme-dark .login-card input[type="text"],
+.theme-dark .login-card input[type="password"] {
+    color: var(--ba-ink);
+}
+
+.login-card input::placeholder,
+.theme-dark .login-card input::placeholder {
+    color: #8ba3b5;
+    opacity: 1;
+}
+
+/* 登录卡片内的所有输入（含组件库 PasswordBox 内部的 input）保持深色文字 */
+.login-card input,
+.login-card textarea {
+    color: var(--ba-ink);
+    background: #f3f8fc;
+    border-color: #a6bfd1;
+}
+
+.login-card input::placeholder,
+.login-card textarea::placeholder {
+    color: #8ba3b5;
+    opacity: 1;
+}
+
+.login-card .win-password-box,
+.login-card .win-text-box {
+    background: transparent;
+}
+
+/* PasswordBox 的占位符在深色主题下是白色（组件库按 .theme-dark 给的），
+   但登录卡片始终浅色，这里单独压回深灰 */
+.login-card input.win-textbox-field::placeholder {
+    color: #8ba3b5 !important;
+    opacity: 1;
+}
+
+.login-card input.win-textbox-field {
+    color: var(--ba-ink) !important;
 }
