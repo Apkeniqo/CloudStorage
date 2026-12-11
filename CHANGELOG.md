@@ -1277,3 +1277,8 @@ update.py --check   正常：版本读取 + 4 个节点测速 1.10s / 1.40s / 2.
 - 深色主题下只做 `filter: brightness(1.85)` 提亮深色笔画，不加任何底板或阴影
 - 登录卡片改为**始终浅色**（BA 的卡片本来就白/浅灰），这样透明 logo 在任何主题下都清晰
 - 顺带修正登录卡片输入框：深色主题下占位符原本是白色（组件库按 .theme-dark 给的），现在压回深灰
+
+## beta 2026.1212.5 — 侧栏去掉用户名
+
+- `static/winui/components.js`：侧栏顶部品牌区只保留 CloudArchive 标，不再显示用户名
+- `static/ba-theme.css`：移除随之失效的 `.brand-name` 规则

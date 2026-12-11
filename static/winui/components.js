@@ -121,8 +121,7 @@ export const Sidebar = {
                     src: '/static/ba/brand-logo/cloudarchive-trim.png',
                     alt: 'CloudArchive',
                     class: 'brand-logo-img brand-logo-sm'
-                }),
-                h('span', { class: 'brand-name' }, state.username || '我的云盘')
+                })
             ]),
             h('div', { class: 'side-search' }, [
                 h(TextBox, {

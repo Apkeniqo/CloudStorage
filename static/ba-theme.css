@@ -1151,19 +1151,6 @@ body.embed::after {
     gap: 8px;
 }
 
-.brand-name {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ba-navy);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-[data-theme="dark"] .brand-name {
-    color: #d7ecf9;
-}
-
 @media (max-width: 900px) {
     .brand-logo-sm {
         height: 22px;
